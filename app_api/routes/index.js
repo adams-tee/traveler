@@ -8,6 +8,9 @@ router
 .get(tripsController.getTrips)
 .post(tripsController.tripsAddTrip);
 
-router.get('/trips/:tripCode', tripsController.getTripsByCode);
+router
+.route('/trips/:tripCode')
+.get(tripsController.getTripsByCode)
+.put(tripsController.tripsUpdateTrip);
 
 module.exports = router;
