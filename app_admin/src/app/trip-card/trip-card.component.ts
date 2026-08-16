@@ -1,5 +1,7 @@
 import { Component, OnInit, Input} from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+import { Trip } from '../models/trips';
 
 @Component({
   selector: 'app-trip-card',
@@ -11,8 +13,13 @@ import { CommonModule } from '@angular/common';
 export class TripCardComponent {
 
 @Input('trip') trip: any;
-constructor() {}
+constructor(private router: Router) {}
 ngOnInit(): void {
   
+}
+public editTrip(tripCode: Trip)  {
+  localStorage.removeItem('tripCode');
+localStorage.setItem('tripCode', tripCode.code);
+this.router.navigate(['edit-trip']);
 }
 }
