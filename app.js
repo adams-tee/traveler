@@ -8,13 +8,19 @@ var indexRouter = require('./app_server/routes/index');
 var usersRouter = require('./app_server/routes/users');
 var travelRouter = require('./app_server/routes/travel');
 var apiRouter = require('./app_api/routes/index');
+var passport = require('passport');
+require('./app_api/config/passport');
 
 var handlebars = require('hbs');
+
+require('dotenv').config();
 
 require('./app_api/models/db'); // Connect to the database
 
 var app = express();
 
+app.use(express.static(path.join(__dirname, 'public')));
+app.use(passport.initialize());
 // view engine setup
 app.set('views', path.join(__dirname, "app_server", "views"));
 handlebars.registerPartials(__dirname + "/app_server/views/partials");
@@ -37,6 +43,15 @@ app.use((req, res, next) => {
   }
 
   next();
+});
+
+// Catch unauthorized error and create 401
+app.use((err, req, res, next) => {
+if(err.name === 'UnauthorizedError') {
+res
+.status(401)
+.json({"message": err.name + ": " + err.message});
+}
 });
 
 app.use('/', indexRouter);
