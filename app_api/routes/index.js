@@ -56,7 +56,8 @@ router
 router
 .route('/trips/:tripCode')
 .get(tripsController.getTripsByCode)
-.put(authenticateJWT, tripsController.tripsUpdateTrip);
+.put(authenticateJWT, tripsController.tripsUpdateTrip)
+.delete(authenticateJWT, tripsController.tripsDeleteTrip);
 
 
 

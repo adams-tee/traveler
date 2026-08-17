@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { Trip } from '../models/trips';
 import { AuthenticationService } from '../services/authentication.service';
+import { TripDataService } from '../services/trip-data.service';
+
 @Component({
   selector: 'app-trip-card',
   standalone: true,
@@ -12,8 +14,12 @@ import { AuthenticationService } from '../services/authentication.service';
 })
 export class TripCardComponent {
 
-@Input('trip') trip: any;
-constructor(private router: Router, private authenticationService: AuthenticationService) {}
+  @Input('trip') trip: Trip | any;
+  constructor(
+    private router: Router,
+    private authenticationService: AuthenticationService,
+    private tripDataService: TripDataService
+  ) {}
 ngOnInit(): void {
   
 }
@@ -21,6 +27,15 @@ public editTrip(tripCode: Trip)  {
   localStorage.removeItem('tripCode');
 localStorage.setItem('tripCode', tripCode.code);
 this.router.navigate(['edit-trip']);
+}
+
+public deleteTrip(trip: Trip) {
+  // Option A: call service directly
+  this.tripDataService.deleteTrip(trip.code).subscribe(() => {
+    // refresh or navigate
+    window.location.reload();
+  });
+
 }
 
 public isLoggedIn()

@@ -33,6 +33,10 @@ export class TripDataService {
     return this.http.put<Trip>(this.url + '/' + formData.code, formData);
   }
   
+  deleteTrip(tripCode: string): Observable<any> {
+    return this.http.delete(this.url + '/' + tripCode);
+  }
+  
 
   // Call to our /login endpoint, returns JWT
 login(user: User, passwd: string) : Observable<AuthResponse> {
