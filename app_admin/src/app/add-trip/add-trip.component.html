@@ -1,4 +1,4 @@
-<p>add-trip works!</p>
+
 <div class="col-md-4">
 <h2 class="text-center">Add Trip</h2>
 <form *ngIf="addForm" [formGroup]="addForm"
@@ -12,7 +12,7 @@ placeholder="Code" class="form-control"
 <div *ngIf="submitted && f['code'].errors">
 <div *ngIf="f['code'].errors?.['required']">
 Trip Code is required
-Revised: 31-Dec-2024 160
+
 </div>
 </div>
 </div>
@@ -54,7 +54,7 @@ Date is required
 </div>
 <div class="form-group">
 <label>Resort:</label>
-Revised: 31-Dec-2024 161
+
 <input type="text" formControlName="resort"
 placeholder="Resort" class="form-control"
 [ngClass]="{ 'is-invalid': submitted && f['resort'].errors
@@ -97,7 +97,7 @@ placeholder="Description" class="form-control"
 f['description'].errors }">
 <div *ngIf="submitted && f['description'].errors">
 <div *ngIf="f['description'].errors?.['required']">
-Revised: 31-Dec-2024 162
+
 Description is required
 </div>
 </div>
